@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صدقة جارية — يوسف عبدالغفار</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f7f5;
+      color: #1f2d27;
+      line-height: 1.8;
+    }
+    .container {
+      max-width: 680px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid #1b5e43;
+    }
+    h1, h2 {
+      margin-top: 0;
+      color: #144732;
+    }
+    .subtitle {
+      color: #556860;
+      font-size: 0.95rem;
+    }
+    .tasbeeh-box {
+      text-align: center;
+      background: #eef6f2;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    .count {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #144732;
+      margin: 8px 0;
+    }
+    button {
+      background: #1b5e43;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 4px;
+    }
+    button.secondary {
+      background: #e2ece7;
+      color: #144732;
+    }
+    .tribute {
+      background: #fbf8f1;
+      border-right: 4px solid #b68b2c;
+      padding: 16px;
+      border-radius: 10px;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64756e;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>صدقة جارية عن المرحوم يوسف عبدالغفار</h1>
+      <p class="subtitle">اللهم ارحمه واغفر له واجعل قبره روضة من رياض الجنة</p>
+      <p>
+        صفحة مخصصة للدعاء والذكر بنية الصدقة الجارية عن روح <strong>يوسف عبدالغفار</strong>؛ كل تسبيحة أو دعوة هنا نرجو من الله أن يجعلها نوراً له ورفعة في درجاته.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>مسبحة إلكترونية</h2>
+      <div class="tasbeeh-box">
+        <div>اختر الذكر ثم اضغط للتسبيح بنية الصدقة عنه</div>
+        <div style="margin-top:10px;">
+          <button class="secondary" onclick="setPhrase('سبحان الله وبحمده')">سبحان الله وبحمده</button>
+          <button class="secondary" onclick="setPhrase('الحمد لله')">الحمد لله</button>
+          <button class="secondary" onclick="setPhrase('لا إله إلا الله')">لا إله إلا الله</button>
+          <button class="secondary" onclick="setPhrase('أستغفر الله العظيم')">أستغفر الله العظيم</button>
+        </div>
+        <div id="phrase" style="margin-top:12px; font-weight:bold; color:#1b5e43;">سبحان الله وبحمده</div>
+        <div class="count" id="count">0</div>
+        <button onclick="addCount()">تسبيح (+1)</button>
+        <button class="secondary" onclick="resetCount()">تصفير العداد</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>أدعية للمتوفى</h2>
+      <ul>
+        <li>اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله.</li>
+        <li>اللهم آنس وحشته في قبره، واجعل ذكراه الطيبة حاضرة في قلوب كل من عرفه.</li>
+        <li>اللهم اجمعنا به في جنات النعيم، وارزق أهله وأحبابه الصبر والسلوان.</li>
+      </ul>
+      <div style="text-align:center; margin-top:10px;">
+        <button onclick="amen()">آمين يا رب (<span id="amenCount">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="card tribute">
+      <h2>كلمة في حق يوسف عبدالغفار</h2>
+      <p>
+        كان إنساناً طيباً وجميل القلب، عُرف بأخلاقه الكريمة وحُسن عشرته مع كل الناس. لم يترك أثراً إلا وكان طيباً، ولا ذكراً إلا ودعا له بالخير والرحمة.
+      </p>
+      <p style="margin-bottom:0;">
+        <strong>دعاء لكل من يمر من هنا:</strong> اللهم بقدر طيبة قلبه وحُسن أخلاقه مع الناس، ارحمه رحمة واسعة، واغفر له ما تقدم وما تأخر، واجعل كل كلمة طيبة قيلت في حقه شفيعة له يوم لقاك. اللهم آمين.
+      </p>
+    </div>
+
+    <div class="footer-note">
+      صدقة جارية عن روح يوسف عبدالغفار — نسألكم الدعاء
+    </div>
+  </div>
+
+  <script>
+    let count = Number(localStorage.getItem('youssef_count') || 0);
+    let amenCount = Number(localStorage.getItem('youssef_amen') || 0);
+    document.getElementById('count').textContent = count;
+    document.getElementById('amenCount').textContent = amenCount;
+
+    function setPhrase(text) {
+      document.getElementById('phrase').textContent = text;
+    }
+    function addCount() {
+      count++;
+      localStorage.setItem('youssef_count', count);
+      document.getElementById('count').textContent = count;
+    }
+    function resetCount() {
+      count = 0;
+      localStorage.setItem('youssef_count', count);
+      document.getElementById('count').textContent = count;
+    }
+    function amen() {
+      amenCount++;
+      localStorage.setItem('youssef_amen', amenCount);
+      document.getElementById('amenCount').textContent = amenCount;
+    }
+  </script>
+</body>
+</html>
